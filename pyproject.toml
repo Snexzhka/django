@@ -1,0 +1,22 @@
+[project]
+name = "prod"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "snezhana_seliuk",email = "nana-1980@mail.ru"}
+]
+requires-python = ">=3.12"
+dependencies = [
+    "django (==5.2.8)",
+    "djangorestframework (>=3.16.1,<4.0.0)",
+    "django-filter (>=25.2,<26.0)",
+    "pillow (>=12.1.1,<13.0.0)",
+    "django-debug-toolbar (>=6.2.0,<7.0.0)",
+    "gunicorn (==25.1.0)",
+    "drf-spectacular (>=0.29.0,<0.30.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
