@@ -1,0 +1,44 @@
+{% extends 'blogapp/base.html' %}
+
+{% load i18n %}
+
+{% block title %}
+    {% translate 'Article List' %}
+{% endblock %}
+
+{% block body %}
+    <h1>{% translate 'Article List' %}</h1>
+    {% if object_list %}
+    <div>
+        {% blocktranslate count article_count=object_list|length %}
+        There is one article.
+        {% plural %}
+        There are {{ article_count }} articles.
+        {% endblocktranslate %}
+    </div>
+    <div>
+        {% for article in object_list %}
+        <div>
+            <ul>
+                <li><p><a href="{% url 'blogapp:article' pk=article.pk %}"
+                >{% translate 'Name of article' %}: <b>{{ article.title }}</b></a></p></li>
+                <li>{% translate 'Date od pub' %}: <i>{{ article.pub_date }}</i></li>
+                <li>{% translate 'Author' %}: {{ article.author.name }}</li>
+                <li>{% translate 'Category' %}: {{ article.category.name }}</li>
+                <li>{% translate 'Tags for articles' %}:</li>
+                    {% for tag in article.tags.all %}
+                        <ul>
+                            <li>{{ tag.name }}</li>
+                        </ul>
+                    {% endfor %}
+            </ul>
+        </div>
+
+        {% endfor %}
+    {% else %}
+        <h3>{% translate 'No Articles' %}</h3>
+    {% endif %}
+    </div>
+
+
+{% endblock %}

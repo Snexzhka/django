@@ -1,0 +1,52 @@
+{% extends 'shopapp/base.html' %}
+
+{% load cache %}
+
+{% block title %}
+  Orders list
+{% endblock %}
+
+{% block body %}
+  <h1>Orders:</h1>
+  {% if user.is_authenticated %}
+      {% if object_list %}
+        {% if current_user %}
+          <h3>User ({{ current_user.username }}) has completed the following orders:</h3>
+        {% else %}
+          <h3>All orders {{ object_list|length }}</h3>
+        {% endif %}
+        <div>
+            {% cache 30 order_info current_user.pk %}
+            {% for order in object_list %}
+            <div>
+                <p><a href="{% url 'shopapp:order_details' pk=order.pk %}"
+                >Details #{{ order.pk }}</a></p>
+                  <p>Order by: {% firstof order.user.first_name order.user.username %}</p>
+                <p>Promocode: <code>{{ order.promocode }}</code></p>
+                <p>Delivery address: {{ order.delivery_address }}</p>
+                <div>
+                  Product in order:
+                  <ul>
+                    {% for product in order.products.all %}
+                      <li>{{ product.name }} for ${{ product.price }}</li>
+                    {% endfor %}
+                  </ul>
+                </div>
+            </div>
+
+            {% endfor %}
+            {% endcache %}
+        </div>
+
+      {% else %}
+        <h3>no orders yet</h3>
+      {% endif %}
+  {% else %}
+    <h3>Please log in to view orders.</h3>
+  {% endif %}
+  <div>
+      <a href="{% url 'shopapp:order_create' %}">Create new order</a>
+  </div>
+
+
+{% endblock %}

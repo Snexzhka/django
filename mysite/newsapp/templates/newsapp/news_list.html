@@ -1,0 +1,27 @@
+{% extends 'newsapp/base.html' %}
+
+{% block title %}
+    News
+{% endblock %}
+
+{% block body %}
+    <h1>News</h1>
+    {% if object_list %}
+        <div>
+            {% for news in object_list %}
+                <div>
+                    <p>
+                        <a href="{% url 'newsapp:new' pk=news.pk %}">{{ news.title }}</a>
+                    </p>
+                    <p>
+                        published_at: {{ news.published_at }}
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <h3>No news</h3>
+    {% endif %}
+
+{% endblock %}

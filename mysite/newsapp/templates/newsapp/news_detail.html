@@ -1,0 +1,19 @@
+{% extends 'newsapp/base.html' %}
+
+{%  block title %}
+    News {{ object.pk }} detail
+{% endblock %}
+
+{% block body %}
+    <h1>Article</h1>
+        {{ object.title }}
+    <p>
+        Details {{ object.description }}
+    </p>
+    <p>
+        Published_at {{ object.published_at }}
+    </p>
+    <p>
+        <a href="{% url 'newsapp:news' %}">Back to main page</a>
+    </p>
+{% endblock %}

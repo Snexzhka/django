@@ -1,0 +1,45 @@
+{% extends 'myauth/base.html' %}
+
+{% load cache %}
+
+{% block title %}
+  About me
+{% endblock %}
+
+
+{% block body %}
+  <h1>User info</h1>
+  {% if user.is_authenticated %}
+    {% cache 100 userinfo username %}
+      <h2>Detail</h2>
+      <p>Username: {{ user.username }}</p>
+      <p>First name: {{ user.first_name }}</p>
+      <p>Last name: {{ user.last_name }}</p>
+      <p>Email: {{ user.email }}</p>
+      <p>Bio: {{ user.profile.bio }}</p>
+      <div>{% if user.profile.avatar %}
+            <img src="{{ user.profile.avatar.url }}" alt="{{ user.profile.avatar.name }}">
+            {% else %}
+             <h4><i>Not avatar</i></h4>
+            {% endif %}
+      </div>
+    {% endcache %}
+    <div>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Update avatar</button>
+        </form>
+    </div>
+    <div>
+        <p><a href="{% url 'myauth:users-list' %}">Back to users list</a></p>
+    </div>
+    <br>
+    <div>
+        <p><a href="{% url 'myauth:logout' %}">Exit</a> </p>
+    </div>
+
+  {% else %}
+    <h2>User is anonymous</h2>
+  {% endif %}
+{% endblock %}

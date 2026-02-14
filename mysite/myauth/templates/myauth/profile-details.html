@@ -1,0 +1,35 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+  Profile details
+{% endblock %}
+
+
+{% block body %}
+  <h1>User info  {{ user.username }}</h1>
+  <h2>Detail</h2>
+    <p>Username: {{ user.username }} </p>
+    <p>First name: {{ user.first_name }}</p>
+    <p>Last name: {{ user.last_name }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Bio: {{ user.profile.bio }}</p>
+    <div>{% if user.profile.avatar %}
+            <img src="{{ user.profile.avatar.url }}" alt="{{ user.profile.avatar.name }}">
+          {% else %}
+           <h4><i>Not avatar</i></h4>
+          {% endif %}
+    </div>
+    <div>
+        <a href="{% url 'myauth:users-list' %}">Back to users list</a>
+    </div>
+    <br>
+    <div>
+        {% if request.user.is_staff %}
+            <a href="{% url 'myauth:user-update' pk=user.profile.pk %}">Update profile</a>
+        {% elif request.user.pk == user.pk %}
+            <a href="{% url 'myauth:user-update' pk=user.profile.pk %}">Update profile</a>
+        {% endif %}
+    </div>
+    <br>
+
+{% endblock %}

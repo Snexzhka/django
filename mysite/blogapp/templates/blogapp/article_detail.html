@@ -1,0 +1,29 @@
+{% extends 'blogapp/base.html' %}
+
+{% block title %}
+    Article {{ object.pk }}
+{% endblock %}
+
+{% block body %}
+    <h1>Article</h1>
+        {{ object.title }}
+        <div>
+            <p>
+                published: {{ object.pub_date }} category: {{ object.category.name }}
+            </p>
+            <p>
+                Author: {{ object.author.name }}
+            </p>
+            <div>
+                {% for tag in object.tags.all %}
+                    Tags: {{ tag.name }}
+                {% endfor %}
+            </div>
+        </div>
+        <div>
+            <p>
+                <a href="{% url 'blogapp:article_list' %}">Back to article list</a>
+            </p>
+        </div>
+
+{% endblock %}
